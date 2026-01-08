@@ -10,14 +10,14 @@ public class Exam {
     private LocalDateTime startTime;
     private LocalDateTime finishTime;
     private List<Question> questions;
-    private Map<Student, Double> students;
+    private Map<Student, Double> studentScores;
 
     public Exam(String examName, LocalDateTime startTime, LocalDateTime finishTime) {
         this.examName = examName;
         this.startTime = startTime;
         this.finishTime = finishTime;
         this.questions = new ArrayList<>();
-        this.students = new HashMap<>();
+        this.studentScores = new HashMap<>();
     }
 
     public String getExamName() {
@@ -52,12 +52,12 @@ public class Exam {
         this.questions = questions;
     }
 
-    public Map<Student, Double> getStudents() {
-        return students;
+    public Map<Student, Double> getStudentScores() {
+        return studentScores;
     }
 
-    public void setStudents(Map<Student, Double> students) {
-        this.students = students;
+    public void setStudentScores(Map<Student, Double> studentScores) {
+        this.studentScores = studentScores;
     }
 
     // adaug o intrebare in lista
@@ -99,7 +99,7 @@ public class Exam {
             @Override
             public int compare(Question q1, Question q2) {
                 if (q1.getDifficulty() != q2.getDifficulty()) {
-                    // !!!!!!!! sa modific in Integer.compare ????????????????????
+
                     return q1.getDifficulty() - q2.getDifficulty();
                 }
                 return q1.getTheQuestion().compareTo(q2.getTheQuestion());
@@ -111,13 +111,13 @@ public class Exam {
 
     // adaug un student si scorul sau
     public void addStudentScore(Student student, double score) {
-        students.put(student, score);
+        studentScores.put(student, score);
     }
 
 
     public List<Map.Entry<Student, Double>> sortScores() {
         List<Map.Entry<Student, Double>> list = new ArrayList<>();
-        list.addAll(students.entrySet());
+        list.addAll(studentScores.entrySet());
 
         list.sort(new Comparator<Map.Entry<Student, Double>>() {
             @Override
@@ -129,18 +129,37 @@ public class Exam {
         return list;
     }
 
-    public void writeScoresToFile(String filePath) throws FileNotFoundException {
-        PrintWriter pw = new PrintWriter(filePath);
+    public void writeScoresToFile(String path) throws FileNotFoundException {
+        PrintWriter pw = new PrintWriter(path);
 
         for (Map.Entry<Student, Double> e : sortScores()) {
             Student s = e.getKey();
             double score = e.getValue();
 
-            pw.println(s.getStudName() + " " + s.getStudGroup() + " " + score);
+            pw.println(s.getStudName() + " | " + String.format("%.2f", score));
         }
 
         pw.close();
     }
 
+    public List<Map.Entry<Student, Double>> sortStudentsAlphabetically() {
+        List<Map.Entry<Student, Double>> list = new ArrayList<>();
+        list.addAll(studentScores.entrySet());
+
+        list.sort(new Comparator<Map.Entry<Student, Double>>() {
+            @Override
+            public int compare(Map.Entry<Student, Double> e1, Map.Entry<Student, Double> e2) {
+                return e1.getKey().getStudName().compareTo(e2.getKey().getStudName());
+            }
+        });
+
+        return list;
+    }
+
+
+    public void submissionIsInInterval(LocalDateTime date) throws SubmissionOutsideTimeIntervalException {
+        if (date.isBefore(startTime) || date.isAfter(finishTime))
+            throw new SubmissionOutsideTimeIntervalException(date);
+    }
 
 }

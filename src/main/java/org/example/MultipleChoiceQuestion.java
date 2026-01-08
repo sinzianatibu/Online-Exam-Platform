@@ -45,4 +45,9 @@ public class MultipleChoiceQuestion extends Question {
     public String getCorrectAnswerAsString() {
         return correctAnswer.toString();
     }
+
+    public Object studAnswerType (String originalStudAnswer) {
+        ResponseOption newStudAnswer = ResponseOption.valueOf(originalStudAnswer);
+        return newStudAnswer;
+    }
 }

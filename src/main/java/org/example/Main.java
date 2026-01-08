@@ -2,6 +2,7 @@ package org.example;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -9,7 +10,7 @@ import java.util.List;
 import java.util.Scanner;
 
 public class Main {
-    public static void main(String[] args) throws FileNotFoundException {
+    public static void main(String[] args) throws IOException {
         String testName = args[0];
         String path = "src/main/resources/" + testName + "/input.in";
 
@@ -56,37 +57,37 @@ public class Main {
                     platform.listQuestionsHistory(date, examName);
                     break;
                 }
-//                case "print_exam": {
-//                    String examName = parts.get(2);
-//                    platform.printExam(date, examName);
-//                    break;
-//                }
-//                case "register_student": {
-//                    String studName = parts.get(2);
-//                    String studGroup = parts.get(3);
-//                    platform.registedStudent(date, studName, studGroup);
-//                    break;
-//                }
-//                case "submit_exam": {
-//                    String examName = parts.get(2);
-//                    String studName = parts.get(3);
-//                    List<String> studAnswers = new ArrayList<>();
-//                    for (int i = 4; i < parts.size(); i++)
-//                        studAnswers.add(parts.get(i));
-//                    platform.submitExam(date, examName, studName, studAnswers);
-//                    break;
-//                }
-//                case "show_student_score": {
-//                    String studName = parts.get(2);
-//                    String examName = parts.get(3);
-//                    platform.showStudentScore(date, studName, examName);
-//                    break;
-//                }
-//                case "generate_report": {
-//                    String examName = parts.get(2);
-//                    platform.generateReport(date, examName);
-//                    break;
-//                }
+                case "print_exam": {
+                    String examName = parts.get(2);
+                    platform.printExam(date, examName);
+                    break;
+                }
+                case "register_student": {
+                    String studName = parts.get(2);
+                    String studGroup = parts.get(3);
+                    platform.registerStudent(studName, studGroup);
+                    break;
+                }
+                case "submit_exam": {
+                    String examName = parts.get(2);
+                    String studName = parts.get(3);
+                    List<String> studAnswers = new ArrayList<>();
+                    for (int i = 4; i < parts.size(); i++)
+                        studAnswers.add(parts.get(i));
+                    platform.submitExam(date, examName, studName, studAnswers);
+                    break;
+                }
+                case "show_student_score": {
+                    String studName = parts.get(2);
+                    String examName = parts.get(3);
+                    platform.showStudentScore(date, studName, examName);
+                    break;
+                }
+                case "generate_report": {
+                    String examName = parts.get(2);
+                    platform.generateReport(date, examName);
+                    break;
+                }
                 case "exit": {
                     return;
                 } default:

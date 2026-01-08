@@ -7,6 +7,11 @@ public class Student {
     private String studGroup;
     private Map<String, Double> examScore;
 
+    public Student(String studName, String studGroup) {
+        this.studName = studName;
+        this.studGroup = studGroup;
+    }
+
     public String getStudName() {
         return studName;
     }

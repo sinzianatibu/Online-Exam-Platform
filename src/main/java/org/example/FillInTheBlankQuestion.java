@@ -27,12 +27,14 @@ public class FillInTheBlankQuestion extends Question {
     @Override
     public <T> Correctness checkAnswer(T answer) {
         String studAnswer = (String) answer;
-        // delta reprezinta 2 litere in plus sau in minus
-        int delta = 2;
+
+        int len = correctAnswer.length();
+        int minLen = len - 2;
+        int maxLen = len + 2;
 
         if (studAnswer.equals(correctAnswer)) {
             return Correctness.correct;
-        } else if (partiallyCorrect(studAnswer, correctAnswer, delta)) {
+        } else if (partiallyCorrect(studAnswer, correctAnswer, minLen, maxLen)) {
             return Correctness.partially_correct;
         } else {
             return Correctness.incorrect;
@@ -52,5 +54,9 @@ public class FillInTheBlankQuestion extends Question {
 
     public String getCorrectAnswerAsString() {
         return correctAnswer;
+    }
+
+    public Object studAnswerType (String originalStudAnswer) {
+        return originalStudAnswer;
     }
 }

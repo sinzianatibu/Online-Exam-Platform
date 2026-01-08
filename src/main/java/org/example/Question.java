@@ -62,15 +62,9 @@ public abstract class Question implements Gradable {
     public abstract <T> Correctness checkAnswer (T answer);
 
     // metoda suplimentara care verifica daca un raspuns este parial corect, folosita de OpenEndedQ si FillInQ
-    // delta este range ul in care se poate gresi pentru fiecare caz
-    protected boolean partiallyCorrect (String studAnswer, String correctAnswer, int delta) {
-
-        // calculez lungimea minima si maxima acceptata
-        int minLength = correctAnswer.length() - delta;
-        int maxLength = correctAnswer.length() + delta;
-
+    protected boolean partiallyCorrect (String studAnswer, String correctAnswer, int minLen, int maxLen) {
         // daca lungimea raspunsului studentului nu respecta range ul, e automat raspuns fals
-        if (studAnswer.length() < minLength || studAnswer.length() > maxLength)
+        if (studAnswer.length() < minLen || studAnswer.length() > maxLen)
             return false;
 
         // daca se incadreaza ca lungime, verific daca raspunsul studentului este substring al raspunsului corect si vice versa
@@ -80,9 +74,12 @@ public abstract class Question implements Gradable {
         return false;
     }
 
-    // metoda care va fi implementata de getteri subclaselor
+    // metoda care va fi implementata de getterii subclaselor
     // folosesc metoda in Platform, cand pentru un obiect de tip Question
-    // trebuie sa stiu si correctAnswer (care apartie subclaselor)
+    // trebuie sa stiu si correctAnswer (care apartine subclaselor)
     public abstract String getCorrectAnswerAsString();
+
+    // iau raspunsul dat de student in input ca String si am nevoie fie sa ramana String, fie sa il convertesc in ResponseOption
+    public abstract Object studAnswerType (String originalStudAnswer);
 
 }

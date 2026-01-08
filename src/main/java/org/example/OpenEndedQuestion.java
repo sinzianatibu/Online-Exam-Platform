@@ -28,12 +28,14 @@ public class OpenEndedQuestion extends Question {
     public <T> Correctness checkAnswer(T answer) {
         // raspunsul de tip generic answer il fac de tip String
         String studAnswer = (String) answer;
-        // delta reprezinta 30% din lungimea raspunsului corect
-        int delta = (int)(0.3 * correctAnswer.length());
+
+        int len = correctAnswer.length();
+        int minLen = (int) (0.7 * len);
+        int maxLen = (int) (1.3 * len);
 
         if (studAnswer.equals(correctAnswer)) {     // daca e exact acelasi String e corect
             return Correctness.correct;
-        } else if (partiallyCorrect(studAnswer, correctAnswer, delta)) {        // cand metoda adiacenta din clasa Question e true, raspunsul e partial corect
+        } else if (partiallyCorrect(studAnswer, correctAnswer, minLen, maxLen)) {        // cand metoda adiacenta din clasa Question e true, raspunsul e partial corect
             return Correctness.partially_correct;
         } else {        // in rest e incorect
             return Correctness.incorrect;
@@ -53,5 +55,9 @@ public class OpenEndedQuestion extends Question {
 
     public String getCorrectAnswerAsString() {
         return correctAnswer;
+    }
+
+    public Object studAnswerType (String originalStudAnswer) {
+        return originalStudAnswer;
     }
 }

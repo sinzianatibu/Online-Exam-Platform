@@ -1,12 +1,26 @@
 package org.example;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
 public class SubmissionOutsideTimeIntervalException extends RuntimeException {
-    public SubmissionOutsideTimeIntervalException(String message) {
-        super(message);
+    private LocalDateTime timestamp;
+
+    public SubmissionOutsideTimeIntervalException(LocalDateTime timestamp) {
+        this.timestamp = timestamp;
+    }
+
+    public LocalDateTime getTimestamp() {
+        return timestamp;
+    }
+
+    public void setTimestamp(LocalDateTime timestamp) {
+        this.timestamp = timestamp;
     }
 
     @Override
     public String toString() {
-        return "SubmissionOutsideTimeIntervalException{}";
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy-HH-mm");
+        return timestamp.format(formatter);
     }
 }
