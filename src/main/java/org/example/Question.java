@@ -81,6 +81,6 @@ public abstract class Question implements Gradable {
 
     // metoda prin care convertesc un raspuns de tip String din input
     // in ResponseOption daca e MCQ, sau il las String pt restul intrebarilor
-    public abstract Object studAnswerType (String originalStudAnswer);
+    public abstract Object studAnswerType(String originalStudAnswer);
 
 }

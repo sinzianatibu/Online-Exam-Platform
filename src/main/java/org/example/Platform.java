@@ -126,7 +126,7 @@ public class Platform {
             // q.studAnswerType(a) converteste din String in ResponseOption cand intrebarea e MCQ
             // pentru ca checkAnswer sa primeasca tipul cerut de fiecare clasa
             Correctness c =  q.checkAnswer(q.studAnswerType(a));                  // verific corectitudinea raspunsului
-            double percent = q.percentage(c);                                      // calculez ce procentaj din punctaj va primi pe raspuns in functie de corectitudine
+            double percent = q.percentage(c);                                     // calculez ce procentaj din punctaj va primi pe raspuns in functie de corectitudine
             double scorePerQuestion = percent * q.getMaxPoints();                 // scalez scorul pe intrebare raportat la procent
             finalGrade += scorePerQuestion;                                       // adaug punctele obtinute
         }
@@ -159,7 +159,7 @@ public class Platform {
     // COMANDA 8
     public void generateReport(LocalDateTime date, String examName) throws FileNotFoundException {
         Exam e = exams.get(examName);
-        // folosesc perechea student-nota si sortez alfabetic dupa numele studentului, obtinand o lista
+        // creez o lista de perechi student-nota si o sortez alfabetic dupa numele studentului
         List<Map.Entry<Student, Double>> alphabeticalList = e.sortStudentsAlphabetically();
 
         String timestamp = date.format(formatter);

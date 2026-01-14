@@ -42,7 +42,7 @@ public class MultipleChoiceQuestion extends Question {
     }
 
     // convertesc raspunsul la ResponseOption
-    public Object studAnswerType (String originalStudAnswer) {
+    public Object studAnswerType(String originalStudAnswer) {
         ResponseOption newStudAnswer = ResponseOption.valueOf(originalStudAnswer);
         return newStudAnswer;
     }
