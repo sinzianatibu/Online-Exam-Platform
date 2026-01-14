@@ -10,17 +10,11 @@ public class FillInTheBlankQuestion extends Question {
         this.correctAnswer = correctAnswer;
     }
 
-    public FillInTheBlankQuestion() {}
-
     public String getCorrectAnswer() {
         return correctAnswer;
     }
 
     public void setCorrectAnswer(String correctAnswer) {
-        this.correctAnswer = correctAnswer;
-    }
-
-    public FillInTheBlankQuestion(String correctAnswer) {
         this.correctAnswer = correctAnswer;
     }
 
@@ -42,7 +36,7 @@ public class FillInTheBlankQuestion extends Question {
     }
 
     @Override
-    public double percetage(Correctness correctness) {
+    public double percentage(Correctness correctness) {
         if (correctness == Correctness.correct) {
             return 1;
         } else if (correctness == Correctness.partially_correct) {

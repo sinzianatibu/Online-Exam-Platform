@@ -10,8 +10,6 @@ public class OpenEndedQuestion extends Question {
         this.correctAnswer = correctAnswer;
     }
 
-    public OpenEndedQuestion() {}
-
     public String getCorrectAnswer() {
         return correctAnswer;
     }
@@ -20,18 +18,15 @@ public class OpenEndedQuestion extends Question {
         this.correctAnswer = correctAnswer;
     }
 
-    public OpenEndedQuestion(String correctAnswer) {
-        this.correctAnswer = correctAnswer;
-    }
-
+    // suprascriu metoda de verificare a raspunsului
     @Override
     public <T> Correctness checkAnswer(T answer) {
         // raspunsul de tip generic answer il fac de tip String
         String studAnswer = (String) answer;
 
         int len = correctAnswer.length();
-        int minLen = (int) (0.7 * len);
-        int maxLen = (int) (1.3 * len);
+        int minLen = (int) (0.7 * len);         // -30% din lungime
+        int maxLen = (int) (1.3 * len);         // +30% din lungime
 
         if (studAnswer.equals(correctAnswer)) {     // daca e exact acelasi String e corect
             return Correctness.correct;
@@ -42,8 +37,9 @@ public class OpenEndedQuestion extends Question {
         }
     }
 
+    // suprascriu metoda de stabilire a procentului
     @Override
-    public double percetage(Correctness correctness) {
+    public double percentage(Correctness correctness) {
         if (correctness == Correctness.correct) {
             return 1;
         } else if (correctness == Correctness.partially_correct) {
@@ -53,10 +49,12 @@ public class OpenEndedQuestion extends Question {
         }
     }
 
+    // returnez correctAnswer ca sa fie accesibil de Platform prin Question
     public String getCorrectAnswerAsString() {
         return correctAnswer;
     }
 
+    // raspunsul ramane String
     public Object studAnswerType (String originalStudAnswer) {
         return originalStudAnswer;
     }

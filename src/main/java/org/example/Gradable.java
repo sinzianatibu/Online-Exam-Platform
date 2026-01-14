@@ -1,5 +1,5 @@
 package org.example;
 
 public interface Gradable {
-    public abstract double percetage(Correctness correctness);
+    public abstract double percentage(Correctness correctness);
 }

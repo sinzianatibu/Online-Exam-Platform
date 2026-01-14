@@ -9,6 +9,7 @@ public abstract class Question implements Gradable {
     private int difficulty;
     private double maxPoints;
 
+    // constructor pt initializare
     public Question(String theQuestion, String whoAsked, LocalDateTime whatTime, int difficulty, double maxPoints) {
         this.theQuestion = theQuestion;
         this.whoAsked = whoAsked;
@@ -16,8 +17,6 @@ public abstract class Question implements Gradable {
         this.difficulty = difficulty;
         this.maxPoints = maxPoints;
     }
-
-    public Question() {}
 
     public String getTheQuestion() {
         return theQuestion;
@@ -59,6 +58,7 @@ public abstract class Question implements Gradable {
         this.maxPoints = maxPoints;
     }
 
+    // metoda abstracta generica, returneaza corectitudinea raspunsului
     public abstract <T> Correctness checkAnswer (T answer);
 
     // metoda suplimentara care verifica daca un raspuns este parial corect, folosita de OpenEndedQ si FillInQ
@@ -79,7 +79,8 @@ public abstract class Question implements Gradable {
     // trebuie sa stiu si correctAnswer (care apartine subclaselor)
     public abstract String getCorrectAnswerAsString();
 
-    // iau raspunsul dat de student in input ca String si am nevoie fie sa ramana String, fie sa il convertesc in ResponseOption
+    // metoda prin care convertesc un raspuns de tip String din input
+    // in ResponseOption daca e MCQ, sau il las String pt restul intrebarilor
     public abstract Object studAnswerType (String originalStudAnswer);
 
 }

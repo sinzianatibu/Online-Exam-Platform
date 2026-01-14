@@ -12,6 +12,8 @@ public class Exam {
     private List<Question> questions;
     private Map<Student, Double> studentScores;
 
+    // constructorul primeste din main nume si timestampuri pt initializari
+    // si initializez lista si mapul
     public Exam(String examName, LocalDateTime startTime, LocalDateTime finishTime) {
         this.examName = examName;
         this.startTime = startTime;
@@ -56,9 +58,7 @@ public class Exam {
         return studentScores;
     }
 
-    public void setStudentScores(Map<Student, Double> studentScores) {
-        this.studentScores = studentScores;
-    }
+    public void setStudentScores(Map<Student, Double> studentScores) { this.studentScores = studentScores; }
 
     // adaug o intrebare in lista
     public void addQuestionToList(Question q) {
@@ -74,7 +74,6 @@ public class Exam {
 
         // ma folosesc de o clasa anonima pentru a compara
         copy.sort(new Comparator<Question>() {
-            @Override
             public int compare(Question q1, Question q2) {
                 // daca data intrebarilor nu coincide
                 if (!q1.getWhatTime().isEqual(q2.getWhatTime())) {
@@ -96,10 +95,8 @@ public class Exam {
         copy.addAll(questions);
 
         copy.sort(new Comparator<Question>() {
-            @Override
             public int compare(Question q1, Question q2) {
                 if (q1.getDifficulty() != q2.getDifficulty()) {
-
                     return q1.getDifficulty() - q2.getDifficulty();
                 }
                 return q1.getTheQuestion().compareTo(q2.getTheQuestion());
@@ -114,52 +111,27 @@ public class Exam {
         studentScores.put(student, score);
     }
 
-
-    public List<Map.Entry<Student, Double>> sortScores() {
-        List<Map.Entry<Student, Double>> list = new ArrayList<>();
-        list.addAll(studentScores.entrySet());
-
-        list.sort(new Comparator<Map.Entry<Student, Double>>() {
-            @Override
-            public int compare(Map.Entry<Student, Double> e1, Map.Entry<Student, Double> e2) {
-                return Double.compare(e2.getValue(), e1.getValue());
-            }
-        });
-
-        return list;
-    }
-
-    public void writeScoresToFile(String path) throws FileNotFoundException {
-        PrintWriter pw = new PrintWriter(path);
-
-        for (Map.Entry<Student, Double> e : sortScores()) {
-            Student s = e.getKey();
-            double score = e.getValue();
-
-            pw.println(s.getStudName() + " | " + String.format("%.2f", score));
-        }
-
-        pw.close();
-    }
-
+    // metoda care returneaza lista student-scor sortata alfabetic dupa numele studentului
     public List<Map.Entry<Student, Double>> sortStudentsAlphabetically() {
-        List<Map.Entry<Student, Double>> list = new ArrayList<>();
-        list.addAll(studentScores.entrySet());
+        List<Map.Entry<Student, Double>> list = new ArrayList<>();      // creez lista goala de perechi
+        list.addAll(studentScores.entrySet());                          // copiez in lista toate perechile din map (nu pot sorta map direct)
 
+        // definesc regula de sortare intr o clasa anonima
         list.sort(new Comparator<Map.Entry<Student, Double>>() {
             @Override
             public int compare(Map.Entry<Student, Double> e1, Map.Entry<Student, Double> e2) {
-                return e1.getKey().getStudName().compareTo(e2.getKey().getStudName());
+                return e1.getKey().getStudName().compareTo(e2.getKey().getStudName());      // compar numele a 2 studenti
             }
         });
 
-        return list;
+        return list;        // intorc lista sortata
     }
 
-
+    // metoda care verifica daca submisia unui examen este in intervalul de timp
     public void submissionIsInInterval(LocalDateTime date) throws SubmissionOutsideTimeIntervalException {
-        if (date.isBefore(startTime) || date.isAfter(finishTime))
-            throw new SubmissionOutsideTimeIntervalException(date);
+        if (date.isBefore(startTime) || date.isAfter(finishTime)) {     // daca e inainte de start sau dupa finish
+            throw new SubmissionOutsideTimeIntervalException(date);     // arunc exceptie (va fi prinsa in platform)
+        }
     }
 
 }

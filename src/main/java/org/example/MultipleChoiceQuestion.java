@@ -10,17 +10,11 @@ public class MultipleChoiceQuestion extends Question {
         this.correctAnswer = ResponseOption.valueOf(correctAnswer);
     }
 
-    public MultipleChoiceQuestion() {}
-
     public ResponseOption getCorrectAnswer() {
         return correctAnswer;
     }
 
     public void setCorrectAnswer(ResponseOption correctAnswer) {
-        this.correctAnswer = correctAnswer;
-    }
-
-    public MultipleChoiceQuestion(ResponseOption correctAnswer) {
         this.correctAnswer = correctAnswer;
     }
 
@@ -36,16 +30,18 @@ public class MultipleChoiceQuestion extends Question {
     }
 
     @Override
-    public double percetage(Correctness correctness) {
+    public double percentage(Correctness correctness) {
         if (correctness == Correctness.correct)
             return 1;
         return 0;
     }
 
+    // returnez correctAnswer ca String
     public String getCorrectAnswerAsString() {
         return correctAnswer.toString();
     }
 
+    // convertesc raspunsul la ResponseOption
     public Object studAnswerType (String originalStudAnswer) {
         ResponseOption newStudAnswer = ResponseOption.valueOf(originalStudAnswer);
         return newStudAnswer;
